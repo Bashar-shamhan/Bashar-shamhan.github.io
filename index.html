@@ -508,6 +508,74 @@ footer{
 footer b{color:#fff}
 footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:8px}
 
+/* Mini badges / stickers */
+.ic{width:15px;height:15px;flex:none}
+.sticker-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.mini-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;line-height:1.7;
+  color:#bff5ea;background:rgba(23,230,200,.09);border:1px solid rgba(23,230,200,.32);
+  border-radius:999px;padding:3px 13px;transition:.25s;cursor:default;
+}
+.mini-badge .ic{color:var(--teal)}
+.mini-badge:hover{transform:translateY(-2px) rotate(-1deg);border-color:var(--teal);color:#fff;box-shadow:0 6px 18px rgba(23,230,200,.22)}
+.reveal.in .mini-badge{animation:badgePop .55s cubic-bezier(.22,.9,.36,1.4) both}
+.reveal.in .mini-badge:nth-child(2){animation-delay:.09s}
+.reveal.in .mini-badge:nth-child(3){animation-delay:.18s}
+.reveal.in .mini-badge:nth-child(4){animation-delay:.27s}
+@keyframes badgePop{from{opacity:0;transform:scale(.7) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* About points */
+.about-point{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:start}
+.about-point + .about-point{margin-top:24px;padding-top:24px;border-top:1px dashed rgba(45,212,255,.16)}
+.about-ic{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--teal);
+  background:var(--teal-dim);border:1px solid var(--line2);
+  box-shadow:0 0 18px rgba(23,230,200,.16);animation:floaty 5.5s ease-in-out infinite;
+}
+.about-point:nth-child(2) .about-ic{animation-delay:1.2s}
+.about-point:nth-child(3) .about-ic{animation-delay:2.4s}
+.about-ic .ic{width:23px;height:23px}
+@media(max-width:520px){
+  .about-point{grid-template-columns:40px 1fr;gap:12px}
+  .about-ic{width:40px;height:40px;border-radius:12px}
+  .about-ic .ic{width:20px;height:20px}
+}
+
+/* Copy site button + QR card */
+.btn.copied{background:var(--teal);color:#03211c;border-color:var(--teal);box-shadow:0 0 26px rgba(23,230,200,.5)}
+.qr-card{
+  display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;text-align:right;
+  max-width:580px;margin:36px auto 0;padding:24px 26px;border-radius:20px;
+  background:rgba(6,24,44,.66);border:1px solid var(--line);
+}
+.qr-frame{
+  background:#fff;border-radius:16px;padding:10px;line-height:0;flex:none;
+  box-shadow:0 0 0 1px rgba(23,230,200,.35),0 14px 34px rgba(0,0,0,.45),0 0 26px rgba(23,230,200,.18);
+  animation:floaty 6s ease-in-out infinite;
+}
+.qr-frame svg{width:140px;height:140px;display:block;shape-rendering:crispEdges}
+.qr-info h3{font-size:1.18rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:9px}
+.qr-info h3 .ic{width:21px;height:21px;color:var(--teal)}
+.qr-info p{color:var(--muted);font-size:.94rem;margin-top:3px}
+.qr-info .qr-url{font-family:var(--mono);color:var(--teal);font-weight:700;font-size:.95rem;direction:ltr;text-align:right;margin-top:2px}
+.qr-dls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.qr-dl{
+  display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:.88rem;
+  color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:7px 17px;min-height:40px;transition:.25s;
+}
+.qr-dl .ic{color:var(--teal)}
+.qr-dl:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,230,200,.2)}
+@media(max-width:560px){
+  .qr-card{text-align:center;padding:22px 18px}
+  .qr-info h3{justify-content:center}
+  .qr-info .qr-url{text-align:center}
+  .qr-dls{justify-content:center}
+}
+@media (prefers-reduced-motion: reduce){
+  .mini-badge,.about-ic,.qr-frame{animation:none!important}
+}
+
 /* Reveal */
 .reveal{opacity:1}
 .reveal.in{animation:riseIn .8s cubic-bezier(.22,.8,.32,1) both}
@@ -521,7 +589,7 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
 
 /* Print */
 @media print{
-  nav,.hero-cta,.cert-btns,.contact-btns,.copy-note,.shiraa .verify,#netCanvas{display:none!important}
+  nav,.hero-cta,.cert-btns,.contact-btns,.copy-note,.shiraa .verify,#netCanvas,.qr-dls{display:none!important}
   body{background:#04101f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{padding:36px 0 4px}
   .reveal{animation:none}
@@ -530,6 +598,32 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M2 2l20 20"/><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.2 12h6.3l1.5-3 3 6 1.5-3h5.3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="3.5" height="3.5"/><rect x="13.5" y="7" width="3.5" height="3.5"/><rect x="7" y="13.5" width="3.5" height="3.5"/><path d="M13.5 13.5h3.5v3.5h-3.5z"/></symbol>
+  </defs>
+</svg>
 
 <nav aria-label="أقسام السيرة الذاتية">
   <div class="wrap nav-in">
@@ -606,9 +700,39 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
     </div>
     <div class="about-grid">
       <div class="card about-card reveal">
-        <p>طالب تكنولوجيا معلومات في <b>السنة الأخيرة بجامعة حجة</b> (التخرج المتوقع 2027)، بخبرة <b>ثلاث سنوات</b> في تطوير الويب، وخبرة في إدخال البيانات وإدارتها. أبني أدوات عملية تحل مشكلات حقيقية: أطوّر أداة <b class="ltr">Offline Field Kit</b> مفتوحة المصدر لتوثيق الشبكات وفحص الأجهزة دون اتصال، منشورة على GitHub، ومشروع تخرجي نظام حضور ذكي بالتعرف على الوجه بجامعة حجة.</p>
-        <p>حاصل على شهادات من <b class="ltr">Cambridge International Qualifications (CIQ)</b> في بريطانيا عبر UniAthena في SQL وبايثون ونظم المعلومات والأعمال، وأكملت تدريبات التأهيل التسعة في هاكاثون <b>شِراع 2026</b> للذكاء الاصطناعي العربي، حيث بنى فريقي مشروع «شِفاء AI».</p>
-        <p>أبحث عن فرص في <b>الدعم التقني وإدخال البيانات وإدارتها وتطوير الويب</b>، حيث أحوّل المهارات التقنية إلى أنظمة مفيدة وموثوقة تخدم الناس فعلاً.</p>
+        <div class="about-point">
+          <span class="about-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cap"/></svg></span>
+          <div>
+            <p>طالب تكنولوجيا معلومات في <b>السنة الأخيرة بجامعة حجة</b> (التخرج المتوقع 2027)، بخبرة <b>ثلاث سنوات</b> في تطوير الويب، وخبرة في إدخال البيانات وإدارتها. أبني أدوات عملية تحل مشكلات حقيقية: أطوّر أداة <b class="ltr">Offline Field Kit</b> مفتوحة المصدر لتوثيق الشبكات وفحص الأجهزة دون اتصال، منشورة على GitHub، ومشروع تخرجي نظام حضور ذكي بالتعرف على الوجه بجامعة حجة.</p>
+            <div class="sticker-row">
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cap"/></svg>سنة أخيرة — تخرج 2027</span>
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-code"/></svg>3 سنوات تطوير ويب</span>
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-db"/></svg>إدخال وإدارة بيانات</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-point">
+          <span class="about-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-award"/></svg></span>
+          <div>
+            <p>حاصل على شهادات من <b class="ltr">Cambridge International Qualifications (CIQ)</b> في بريطانيا عبر UniAthena في SQL وبايثون ونظم المعلومات والأعمال، وأكملت تدريبات التأهيل التسعة في هاكاثون <b>شِراع 2026</b> للذكاء الاصطناعي العربي، حيث بنى فريقي مشروع «شِفاء AI».</p>
+            <div class="sticker-row">
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-award"/></svg><span class="ltr">CIQ — UK</span></span>
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-spark"/></svg>شِراع 2026 — 9 تدريبات</span>
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg>شهادات موثقة</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-point">
+          <span class="about-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-target"/></svg></span>
+          <div>
+            <p>أبحث عن فرص في <b>الدعم التقني وإدخال البيانات وإدارتها وتطوير الويب</b>، حيث أحوّل المهارات التقنية إلى أنظمة مفيدة وموثوقة تخدم الناس فعلاً.</p>
+            <div class="sticker-row">
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-wrench"/></svg>دعم تقني</span>
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-db"/></svg>إدارة بيانات</span>
+              <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg>تطوير ويب</span>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="code-card reveal" aria-label="بطاقة تعريفية بأسلوب برمجي">
         <div class="code-bar">
@@ -714,6 +838,11 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
           <h3>إدخال بيانات</h3>
           <div class="org">إدخال وتنظيم وتدقيق السجلات</div>
           <p>إدخال وتنظيم وتدقيق سجلات البيانات بدقة وسرعة، وإعداد القوائم والجداول الجاهزة للمراجعة والتقارير.</p>
+          <div class="sticker-row">
+            <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-check"/></svg>دقة وتدقيق</span>
+            <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-db"/></svg>تنظيم السجلات</span>
+            <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sheet"/></svg>قوائم وتقارير</span>
+          </div>
         </div>
       </div>
       <div class="t-item reveal">
@@ -722,6 +851,11 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
           <h3>مطوّر ويب</h3>
           <div class="org">أعمال حرة ومشاريع شخصية</div>
           <p>بناء مواقع وأدوات ويب عملية، منها أداة ميدانية مفتوحة المصدر منشورة على GitHub، وواجهات عربية RTL مصممة للمستخدم المحلي.</p>
+          <div class="sticker-row">
+            <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-code"/></svg>مواقع وأدوات عملية</span>
+            <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg><span class="ltr">GitHub</span> — مفتوح المصدر</span>
+            <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-layers"/></svg>واجهات عربية <span class="ltr">RTL</span></span>
+          </div>
         </div>
       </div>
     </div>
@@ -922,6 +1056,11 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
         <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></span>
         <h3 class="ltr" style="text-align:right">Offline Field Kit</h3>
         <p>أداة دون اتصال لتوثيق الشبكات الميداني وفحص الأجهزة وتوليد تقرير أمني مبسّط، مصممة للفنيين العاملين بلا إنترنت. مفتوحة المصدر على GitHub.</p>
+        <div class="sticker-row">
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-wifioff"/></svg>يعمل دون اتصال</span>
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-server"/></svg>توثيق شبكات وفحص أجهزة</span>
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield"/></svg>تقرير أمني مبسّط</span>
+        </div>
         <div class="tags"><span class="tag">open-source</span><span class="tag">networks</span><span class="tag">offline</span></div>
         <a class="proj-link" href="https://github.com/Bashar-shamhan/offline-field-kit" target="_blank" rel="noopener">
           عرض المشروع على GitHub
@@ -934,6 +1073,11 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
         <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.8 12C19.5 16.4 12 21 12 21Z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h5"/></svg></span>
         <h3>شِفاء AI — هاكاثون شِراع 2026</h3>
         <p>مشروع مساعد صحي بالذكاء الاصطناعي ضمن فريق «بوصلة الذكاء» (مشروع 062) في هاكاثون شِراع 2026 للذكاء الاصطناعي العربي. دوري في الفريق: الإدارة والعرض.</p>
+        <div class="sticker-row">
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-heart"/></svg>مساعد صحي ذكي</span>
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-spark"/></svg>هاكاثون شِراع 2026</span>
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-users"/></svg>إدارة وعرض ضمن فريق</span>
+        </div>
         <div class="tags"><span class="tag">AI</span><span class="tag">hackathon</span><span class="tag">teamwork</span></div>
       </article>
 
@@ -941,6 +1085,11 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
         <span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M7 21c.6-2.8 2.6-4.5 5-4.5s4.4 1.7 5 4.5"/></svg></span>
         <h3>نظام الحضور الذكي بالتعرف على الوجه</h3>
         <p>مشروع التخرج بجامعة حجة: نظام متكامل لتسجيل الحضور والغياب بالتعرف على الوجه، بتصميم Full-Stack يشمل Backend وقاعدة بيانات وخدمة تعرف على الوجه وواجهة عربية RTL. قيد التنفيذ.</p>
+        <div class="sticker-row">
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-scan"/></svg>تعرف على الوجه</span>
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-layers"/></svg><span class="ltr">Full-Stack</span></span>
+          <span class="mini-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cap"/></svg>مشروع تخرج — قيد التنفيذ</span>
+        </div>
         <div class="tags"><span class="tag">graduation</span><span class="tag">Full-Stack</span><span class="tag">face-recognition</span></div>
       </article>
     </div>
@@ -970,6 +1119,10 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           نسخ البريد
         </button>
+        <button class="btn btn-ghost" type="button" id="copySite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-link"/></svg>
+          نسخ رابط الموقع
+        </button>
       </div>
       <div class="contact-lines">
         <a class="mono" href="mailto:bashar.sadiq2025@gmail.com">bashar.sadiq2025@gmail.com</a>
@@ -978,6 +1131,20 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
         <span>حجة، اليمن</span>
       </div>
       <p class="copy-note" id="copyNote" aria-live="polite"></p>
+      <div class="qr-card">
+        <div class="qr-frame" role="img" aria-label="رمز QR يفتح موقع السيرة الذاتية لبشار صادق شمهان">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41"><path fill="#fff" d="M0 0h41v41h-41z"/><path stroke="#0a1628" d="M4 4.5h7m2 0h1m1 0h3m2 0h3m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m5 0h1m2 0h3m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h8m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h8m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m3 0h1m1 0h1m2 0h7m1 0h1m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-24 1h3m4 0h1m1 0h2m2 0h2m-21 1h2m1 0h2m1 0h2m4 0h6m2 0h2m4 0h2m-30 1h2m4 0h1m7 0h1m1 0h1m3 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m2 0h1m1 0h3m1 0h2m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m2 0h3m-33 1h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h7m8 0h2m1 0h1m1 0h1m-33 1h2m1 0h2m1 0h2m1 0h1m1 0h5m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m-32 1h4m6 0h3m1 0h2m3 0h2m1 0h3m5 0h1m-32 1h1m4 0h2m1 0h3m1 0h1m1 0h1m3 0h3m3 0h2m1 0h1m2 0h1m-30 1h2m1 0h1m3 0h1m8 0h3m3 0h4m1 0h5m-32 1h2m3 0h1m1 0h1m1 0h2m1 0h1m2 0h5m2 0h1m1 0h4m3 0h1m-33 1h1m1 0h2m3 0h1m1 0h3m2 0h2m1 0h3m2 0h1m1 0h1m1 0h4m2 0h1m-31 1h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m2 0h2m3 0h4m1 0h1m-33 1h1m2 0h1m4 0h2m2 0h4m1 0h1m4 0h4m2 0h5m-32 1h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h1m-30 1h1m1 0h1m1 0h1m2 0h2m3 0h2m2 0h1m1 0h1m2 0h3m3 0h2m1 0h1m-31 1h1m1 0h2m2 0h1m3 0h2m2 0h3m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m-33 1h1m4 0h1m1 0h2m2 0h2m1 0h2m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m-31 1h2m1 0h5m1 0h1m1 0h3m1 0h4m1 0h1m3 0h5m2 0h1m-24 1h3m3 0h1m1 0h1m3 0h1m1 0h1m1 0h1m3 0h2m1 0h1m-32 1h7m1 0h2m1 0h5m1 0h3m1 0h4m1 0h1m1 0h3m-31 1h1m5 0h1m3 0h1m3 0h3m1 0h3m1 0h1m1 0h1m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m1 0h7m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m3 0h2m1 0h2m6 0h1m1 0h3m-33 1h1m5 0h1m3 0h3m2 0h7m1 0h1m1 0h2m2 0h4m-33 1h7m2 0h2m2 0h5m2 0h1m1 0h3m3 0h1"/></svg>
+        </div>
+        <div class="qr-info">
+          <h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-qr"/></svg>امسح الرمز لفتح السيرة</h3>
+          <p>وجّه كاميرا هاتفك إلى الرمز لفتح موقعي مباشرة:</p>
+          <p class="qr-url">bashar-shamhan.github.io</p>
+          <div class="qr-dls">
+            <a class="qr-dl" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA9gAAAPYAQMAAAAb5MMyAAAABlBMVEUKFij///+OZFlIAAADhUlEQVR42u3dQU7DMBBA0RH3vzMskKrInhnbDVAqvSxQSUPeIpuP5djx+boj2Gw2m81ms9lsNpvNZrPZbDabzWaz2Ww2m81ms9lsNpvNZrPZbDab/Z52ZMfjq+sFw/XXC+aL57t9Hx/xuoPNZrPZbDabzf6P9tjnY75nKZ7mevWzub/nzWaz2Ww2m81mL/s8re7rmeFzczK9mz5ns9lsNpvNZrNv9nk/B2YOcn3OZrPZbDabzWb/Up/P1b0Z6vqczWaz2Ww2m82+2efVmZ0+Hy4w/5zNZrPZbDabzb7T501yP/Gz5zxvNpvNZrPZbDa7CeZuHcai569TX4bPy8PzZrPZbDabzWazd/r88dX8oRlsrxK9gjxvNpvNZrPZbDa77/O0rquGr5Z2qdZy0edsNpvNZrPZbPZRn8/bEvVrnjertTTbG+lzNpvNZrPZbDZ72edzlqcj4ZuRXzW8Pmez2Ww2m81mszf7PFaD5PPfRrvraPoaqT5ns9lsNpvNZrOXfT4UeL+Ky3DNcD5Wi5/rczabzWaz2Ww2u+/zaIfTo5ipMt9quNj7oWw2m81ms9ls9hN9Xq24EqsZ5mmuRz0lRp+z2Ww2m81ms9lHfZ6+KBrTqPh8qznLq873vNlsNpvNZrPZ7KbPo5hYni6cGPWCilWi63M2m81ms9lsNnu/z/cXVxwyPorNQwdIn7PZbDabzWaz2ft9HsVA95DiTXLPd244z5vNZrPZbDabzW6CudkVdGdovd/nyPotbDabzWaz2Wz2UZ9XTR7Z2onVldEutKjP2Ww2m81ms9ns0z6PbKLLcL7P++pdUX3OZrPZbDabzWYf9Xmf61GvtbhcodH4OZvNZrPZbDabfdTnUWwqFMX6LXOo9+ui63M2m81ms9lsNnuzz482CU3fCa1aXZ+z2Ww2m81ms9mnfV5dMHyYv4p6RL35R8DzZrPZbDabzWaz+z5P9yqq3hVNE72Z66LP2Ww2m81ms9ns0z5Pezv9tVoyPVX0OZvNZrPZbDab/VN9np5PAz5WGxvpczabzWaz2Ww2+06fLye6zIPqzT31OZvNZrPZbDabvd/nzfzz659Ud4ti1XR9zmaz2Ww2m81mn/Z5dUFT5v04edRLOHrebDabzWaz2Wx20+d/fLDZbDabzWaz2Ww2m81ms9lsNpvNZrPZbDabzWaz2Ww2m81ms9lsNvt97C9gQPh5K5lG1AAAAABJRU5ErkJggg==" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-dl"/></svg>تحميل PNG</a>
+            <a class="qr-dl" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5ODQiIGhlaWdodD0iOTg0IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMjQpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDQxdjQxaC00MXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMwYTE2MjgiIGQ9Ik00IDQuNWg3bTIgMGgxbTEgMGgzbTIgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0zMyAxaDFtNSAwaDFtMiAwaDNtMiAwaDFtMSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtNSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoM20xIDBoMm0xIDBoM20xIDBoMm0xIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTMgMGg4bTEgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDFtMiAwaDhtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoMW0yIDBoN20xIDBoMW0yIDBoMW01IDBoMW0tMzMgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yNCAxaDNtNCAwaDFtMSAwaDJtMiAwaDJtLTIxIDFoMm0xIDBoMm0xIDBoMm00IDBoNm0yIDBoMm00IDBoMm0tMzAgMWgybTQgMGgxbTcgMGgxbTEgMGgxbTMgMGgzbTEgMGgxbTEgMGgybTEgMGgxbS0yOCAxaDFtMiAwaDFtMSAwaDNtMSAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDNtMiAwaDFtMiAwaDNtLTMzIDFoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoN204IDBoMm0xIDBoMW0xIDBoMW0tMzMgMWgybTEgMGgybTEgMGgybTEgMGgxbTEgMGg1bTIgMGgxbTEgMGgzbTEgMGgxbTEgMGgybTEgMGgxbTEgMGgybS0zMiAxaDRtNiAwaDNtMSAwaDJtMyAwaDJtMSAwaDNtNSAwaDFtLTMyIDFoMW00IDBoMm0xIDBoM20xIDBoMW0xIDBoMW0zIDBoM20zIDBoMm0xIDBoMW0yIDBoMW0tMzAgMWgybTEgMGgxbTMgMGgxbTggMGgzbTMgMGg0bTEgMGg1bS0zMiAxaDJtMyAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMiAwaDVtMiAwaDFtMSAwaDRtMyAwaDFtLTMzIDFoMW0xIDBoMm0zIDBoMW0xIDBoM20yIDBoMm0xIDBoM20yIDBoMW0xIDBoMW0xIDBoNG0yIDBoMW0tMzEgMWgxbTEgMGgxbTEgMGgxbTEgMGgybTEgMGgzbTEgMGgybTIgMGgxbTIgMGgybTMgMGg0bTEgMGgxbS0zMyAxaDFtMiAwaDFtNCAwaDJtMiAwaDRtMSAwaDFtNCAwaDRtMiAwaDVtLTMyIDFoMm0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0tMzAgMWgxbTEgMGgxbTEgMGgxbTIgMGgybTMgMGgybTIgMGgxbTEgMGgxbTIgMGgzbTMgMGgybTEgMGgxbS0zMSAxaDFtMSAwaDJtMiAwaDFtMyAwaDJtMiAwaDNtNCAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDNtLTMzIDFoMW00IDBoMW0xIDBoMm0yIDBoMm0xIDBoMm0xIDBoMW0yIDBoMW0yIDBoMm0zIDBoMW0xIDBoMW0tMzEgMWgybTEgMGg1bTEgMGgxbTEgMGgzbTEgMGg0bTEgMGgxbTMgMGg1bTIgMGgxbS0yNCAxaDNtMyAwaDFtMSAwaDFtMyAwaDFtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDFtLTMyIDFoN20xIDBoMm0xIDBoNW0xIDBoM20xIDBoNG0xIDBoMW0xIDBoM20tMzEgMWgxbTUgMGgxbTMgMGgxbTMgMGgzbTEgMGgzbTEgMGgxbTEgMGgxbTMgMGg0bS0zMiAxaDFtMSAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDFtMSAwaDdtMSAwaDFtLTMyIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0yIDBoMW0xIDBoMm0xIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTMgMGgxbTMgMGgybTEgMGgybTYgMGgxbTEgMGgzbS0zMyAxaDFtNSAwaDFtMyAwaDNtMiAwaDdtMSAwaDFtMSAwaDJtMiAwaDRtLTMzIDFoN20yIDBoMm0yIDBoNW0yIDBoMW0xIDBoM20zIDBoMSIvPjwvZz48L3N2Zz4K" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-dl"/></svg>تحميل SVG</a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1167,6 +1334,34 @@ footer .mono{color:var(--teal);direction:ltr;display:inline-block;margin-bottom:
         document.body.removeChild(ta);
       }
       setTimeout(function(){ note.textContent = ""; }, 3500);
+    });
+  }
+
+  /* Copy site URL */
+  var siteBtn = document.getElementById("copySite");
+  if (siteBtn){
+    var siteTimer = null;
+    siteBtn.addEventListener("click", function(){
+      var url = "https://bashar-shamhan.github.io/";
+      function done(){
+        note.textContent = "تم نسخ رابط الموقع بنجاح ✓";
+        siteBtn.classList.add("copied");
+      }
+      function fail(){ note.textContent = url; }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, fail);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){ fail(); }
+        document.body.removeChild(ta);
+      }
+      clearTimeout(siteTimer);
+      siteTimer = setTimeout(function(){
+        note.textContent = "";
+        siteBtn.classList.remove("copied");
+      }, 3500);
     });
   }
 })();
